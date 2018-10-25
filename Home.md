@@ -2,5 +2,5 @@
 
 ## Team Members
 1. Pavan Vachhani (16CO151)
-2. Bidyadhar Mohanty (16CO)
-3. Soham Patil (16CO)
+2. Bidyadhar Mohanty (16CO212)
+3. Soham Patil (16CO249)
