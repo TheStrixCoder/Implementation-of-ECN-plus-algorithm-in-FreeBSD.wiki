@@ -24,3 +24,7 @@
 * Clearly understanding ECN+ and ECN+ Wait algorithms.
 * Forked and cloned FreeBSD repository.
 * Trying to understand the existing code of FreeBSD related to ECN.
+
+# Week 6: 22nd October 2018 - 28th October 2018
+* Read about the architecture of FreeBSD as monolithic.
+* Installed and explored *tshark*, a network analyser with packet capture functionality on FreeBSD.
