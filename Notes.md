@@ -12,10 +12,10 @@ Follow the commands listed after installation to change the configuration file.
 `ip.dsfield.ecn == 0x03`
 
 ## Enable ECN in FreeBSD
-`sudo ee /etc/sysctl.conf`
+`sudo sysctl net.inet.tcp.ecn.enable=1`
 
-Add below line at the bottom
-`net.inet.tcp.ecn.enable=1`
+Check other flags related to ECN
+`sysctl -a | grep ecn`
 
 Confirm its enabled
 `sysctl -a | grep ecn`
