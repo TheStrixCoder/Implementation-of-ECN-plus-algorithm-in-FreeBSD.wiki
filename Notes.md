@@ -9,4 +9,13 @@ Follow the commands listed after installation to change the configuration file.
 ### Packets with the ECN-CWR bit set in the TCP header.
 `tshark -Y tcp.flags.cwr==1 -r tcp-ecn-sample.pcap`
 ### Packets with the ECN-CE flags in the IP header.
-ip.dsfield.ecn == 0x03
+`ip.dsfield.ecn == 0x03`
+
+## Enable ECN in FreeBSD
+`sudo ee /etc/sysctl.conf`
+
+Add below line at the bottom
+`net.inet.tcp.ecn.enable=1`
+
+Confirm its enabled
+`sysctl -a | grep ecn`
