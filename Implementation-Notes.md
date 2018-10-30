@@ -17,3 +17,12 @@ tcp_do_ecn to be set as 1 to enable ECN.
 `SYSCTL_INT(_net_inet_tcp, OID_AUTO, insecure_rst, CTLFLAG_VNET | CTLFLAG_RW,`
     `&VNET_NAME(tcp_insecure_rst), 0,`
     `"Follow RFC793 instead of RFC5961 criteria for accepting RST packets");`
+
+
+
+
+## Code for Enabling ECN flags.
+ sys/netinet/tcp_output.c
+`if (tp->t_state == TCPS_SYN_SENT && V_tcp_do_ecn == 1)`
+
+If we remove `tp->t_state == TCPS_SYN_SENT`, it means we can enable ECN flags for SYN/ACK also.
