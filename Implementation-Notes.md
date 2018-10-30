@@ -2,8 +2,6 @@
 tcp_do_ecn to be set as 1 to enable ECN.
 
 `VNET_DEFINE(int, tcp_do_ecn) = 2;`
-***
-
 `SYSCTL_INT(_net_inet_tcp_ecn, OID_AUTO, enable, CTLFLAG_VNET | CTLFLAG_RW,`
     `&VNET_NAME(tcp_do_ecn), 0,`
     `"TCP ECN support");`
