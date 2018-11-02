@@ -35,6 +35,8 @@ tcp_do_ecn to be set as 1 to enable ECN.
 typedef	uint32_t	tcp_seq;
 <br>
 <br/>
+
+struct tcpcb 
 <br/>
 ## Code for Enabling ECN flags.
 <br><br/>
