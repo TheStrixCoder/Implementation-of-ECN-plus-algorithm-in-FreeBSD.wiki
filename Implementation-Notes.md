@@ -38,10 +38,16 @@ typedef	uint32_t	tcp_seq;
 
 struct tcpcb 
 <br/>
-## Code for Enabling ECN flags.
+## Code for Enabling ECN flags in Syn Packets.
 <br><br/>
+In the tcp_fsm.c the following states are available tcp connection:
+#define	TCPS_CLOSED		0	/* closed */
+#define	TCPS_LISTEN		1	/* listening for connection */
+#define	TCPS_SYN_SENT		2	/* active, have sent syn */
+#define	TCPS_SYN_RECEIVED	3	/* have sent and received syn */
  sys/netinet/tcp_output.c
-`if (tp->t_state == TCPS_SYN_SENT && V_tcp_do_ecn == 1)`
+`if (tp->t_state == TCPS_LISTEN)
+`ie the t_state is listening for a connection the set ip_tos as ECN Capable
 <br><br/>
 
 If we remove `tp->t_state == TCPS_SYN_SENT`, it means we can enable ECN flags for SYN/ACK also.
