@@ -1,39 +1,12 @@
 ## Flags of ECN 
-tcp_do_ecn to be set as 1 to enable ECN.
-<br/>
-`VNET_DEFINE(int, tcp_do_ecn) = 2;`
-`SYSCTL_INT(_net_inet_tcp_ecn, OID_AUTO, enable, CTLFLAG_VNET | CTLFLAG_RW,`
-    `&VNET_NAME(tcp_do_ecn), 0,`
-    `"TCP ECN support");`
-<br/>
-<br/>
-<br/>
+1. `tcp_do_ecn` <br />
+Case 0: ECN is disabled <br />
+Case 1: ECN is enabled - It will also send a request with ECN enabled if server support. <br />
+Case 2: ECN is enabled - But machine won't try to send ECN itself but reply if client ask for it. <br />
 
-`VNET_DEFINE(int, tcp_ecn_maxretries) = 1;`
-`SYSCTL_INT(_net_inet_tcp_ecn, OID_AUTO, maxretries, CTLFLAG_VNET | CTLFLAG_RW,`
-    `&VNET_NAME(tcp_ecn_maxretries), 0,`
-    `"Max retries before giving up on ECN");`
-<br/>
-<br/>
-
-<br/>
-`VNET_DEFINE(int, tcp_insecure_syn) = 0;`
-`SYSCTL_INT(_net_inet_tcp, OID_AUTO, insecure_syn, CTLFLAG_VNET | CTLFLAG_RW,`
-    `&VNET_NAME(tcp_insecure_syn), 0,`
-    `"Follow RFC793 instead of RFC5961 criteria for accepting SYN packets");`
-<br/><br/>
-<br/>
-
-`VNET_DEFINE(int, tcp_insecure_rst) = 0;`
-`SYSCTL_INT(_net_inet_tcp, OID_AUTO, insecure_rst, CTLFLAG_VNET | CTLFLAG_RW,`
-    `&VNET_NAME(tcp_insecure_rst), 0,`
-    `"Follow RFC793 instead of RFC5961 criteria for accepting RST packets");`
-
-<br/>
-<br/>
 
 ***
-Problem 1: When should we send the SYN-ACK packet to client?
+**Problem 1: When should we send the SYN-ACK packet to client?**
 
 There are 3 states before TCP connection is established. For enabling ECN+ we need to work only on those states.
 
@@ -46,3 +19,29 @@ There are 3 states before TCP connection is established. For enabling ECN+ we ne
 
 So firstly, to client will send ECE and CWR enabled SYN packet as ECN is enabled. It will enter into SYN-SENT state. Then we need to check on server side for that SYN packet. 
 So, if server is in LISTEN state and receives SYN packet with ECE and CWR, server reply with SYN-ACK packet with ECT0 enabled.
+
+***
+**Problem 2: Which files do we write the code?**
+Below 3 figures are showing the flow of packets in TCP files.
+
+1. Flow sequence for a SYN packet
+
+![Flow sequence for a SYN packet](https://www.ibm.com/developerworks/aix/library/au-tcpsystemcalls/SYNFlow.gif)
+
+2. Flow sequence for a SYN, ACK Packet 
+
+![Flow sequence for a SYN, ACK Packet](https://www.ibm.com/developerworks/aix/library/au-tcpsystemcalls/SYNACKFlow.gif)
+
+3. Flow sequence for ACK packet
+
+![Flow sequence for ACK packet](https://www.ibm.com/developerworks/aix/library/au-tcpsystemcalls/ACKFlow.gif)
+
+
+***
+
+**Problem 3: When is ECN_PERMIT flag enabled?**
+
+In `sys/netinet/tcp_syncache.c` we can see that if SCF_ECN is enabled ECN_PERMIT gets enabled. Now, SCF_ECN is enabled when we receive ECE or CWR flags in TCP header.
+
+***
+**Problem 4: How do we send ECN+ flags in the ACK packet from client when we receive SYN/ACK from server?**
