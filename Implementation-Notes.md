@@ -32,22 +32,14 @@ tcp_do_ecn to be set as 1 to enable ECN.
 <br/>
 <br/>
 
-typedef	uint32_t	tcp_seq;
-<br>
-<br/>
+***
+Problem 1: When should we send the SYN-ACK packet to client?
 
-struct tcpcb 
-<br/>
-## Code for Enabling ECN flags in Syn Packets.
-<br><br/>
-In the tcp_fsm.c the following states are available tcp connection:
-#define	TCPS_CLOSED		0	/* closed */
-#define	TCPS_LISTEN		1	/* listening for connection */
-#define	TCPS_SYN_SENT		2	/* active, have sent syn */
-#define	TCPS_SYN_RECEIVED	3	/* have sent and received syn */
- sys/netinet/tcp_output.c
-`if (tp->t_state == TCPS_LISTEN)
-`ie the t_state is listening for a connection the set ip_tos as ECN Capable
-<br><br/>
+There are 3 states before TCP connection is established. For enabling ECN+ we need to work only on those states.
 
-If we remove `tp->t_state == TCPS_SYN_SENT`, it means we can enable ECN flags for SYN/ACK also.
+| State  | State Description | Transition  |
+|---|---|---|
+| CLOSED  | This is the default state that each connection starts in before the process of establishing it begins. The state is called “fictional” in the standard. The reason is that this state represents the situation where there is no connection between devices—it either hasn't been created yet, or has just been destroyed. If that makes sense. J  | **Active Open, Send SYN:** A client begins connection setup by sending a SYN message, and also sets up a TCB for this connection. It then transitions to the SYN-SENT state.  |
+| LISTEN  | A device (normally a server) is waiting to receive a synchronize (SYN) message from a client. It has not yet sent its own SYN message.  | **Receive Client SYN, Send SYN+ACK:** The server device receives a SYN from a client. It sends back a message that contains its own SYN and also acknowledges the one it received. The server moves to the SYN-RECEIVED state.  |
+| SYN-SENT  | The device (normally a client) has sent a synchronize (SYN) message and is waiting for a matching SYN from the other device (usually a server).  | **Receive SYN, Send ACK:** If the device that has sent its SYN message receives a SYN from the other device but not an ACK for its own SYN, it acknowledges the SYN it receives and then transitions to SYN-RECEIVED to wait for the acknowledgment to its SYN. <br> **Receive SYN+ACK, Send ACK:** If the device that sent the SYN receives both an acknowledgment to its SYN and also a SYN from the other device, it acknowledges the SYN received and then moves straight to the ESTABLISHED state.  |
+| SYN-RECEIVED  | The device has both received a SYN (connection request) from its partner and sent its own SYN. It is now waiting for an ACK to its SYN to finish connection setup.  | **Receive ACK:** When the device receives the ACK to the SYN it sent, it transitions to the ESTABLISHED state. |
