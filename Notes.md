@@ -23,7 +23,7 @@ Confirm its enabled
 
 # Meaning of Flags in tcp_input.c and tcp_output.c Ref [[rfc793](https://www.ietf.org/rfc/rfc793.txt)]
 
-LISTEN - represents waiting for a connection request from any remote
+    LISTEN - represents waiting for a connection request from any remote
     TCP and port.
 
     SYN-SENT - represents waiting for a matching connection request
