@@ -28,3 +28,7 @@
 # Week 6: 22nd October 2018 - 28th October 2018
 * Read about the architecture of FreeBSD as monolithic.
 * Installed and explored *tshark*, a network analyser with packet capture functionality on FreeBSD.
+
+# Week 7: 29th October 2018 - 8th October 2018
+* Implementation of ECN+ in FreeBSD.
+* Understanding the procedure of building the kernel.
