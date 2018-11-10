@@ -58,3 +58,10 @@ So, in the making of SYN|ACK we enabled the flags as required.
 We figured out that there are 3 types of RTTs measured and available to us, which are Smoothened RTT, Estimated RTT and Default RTT. If we have Smoothened RTT calculated (in case of re transmissions), we will use it, else we will use Estimated RTT.
 
 A function is already defined in FreeBSD to send ACK which is DELAY_ACK. It takes the time and tcp object as its parameter.
+
+***
+**Problem 6: How to add option for enabling ECN+/Wait in sysctl?**
+
+The variables configurable via sysctl for TCP are defined in _tcp_var.h_. So we added **tcp_do_ecn_wait** as new variable to enable ECN+/Wait. It will have two values 0 or 1 which refer to off and on respectively.
+
+Now when sending SYN|ACK packet for tcp_syncache.c, we will be checking if ECN as well as ECN+/Wait is enabled.
