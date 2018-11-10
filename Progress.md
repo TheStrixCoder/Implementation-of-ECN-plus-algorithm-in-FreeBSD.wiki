@@ -26,9 +26,14 @@
 * Trying to understand the existing code of FreeBSD related to ECN.
 
 # Week 6: 22nd October 2018 - 28th October 2018
-* Read about the architecture of FreeBSD as monolithic.
+* Read about the monolithic architecture of FreeBSD, its network stack etc.
 * Installed and explored *tshark*, a network analyser with packet capture functionality on FreeBSD.
 
-# Week 7: 29th October 2018 - 8th October 2018
+# Week 7: 29th October 2018 - 8th November 2018
 * Implementation of ECN+ in FreeBSD.
 * Understanding the procedure of building the kernel.
+* 2 failed attempts of kernel builds. (Problem 4, syslog problem).
+
+# Week 8: 9th November - 11th November
+* Implementation of ECN+/Wait done successfully with correct build.
+* Testing with tshark for ECN flags.
