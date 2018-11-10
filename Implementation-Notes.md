@@ -44,4 +44,17 @@ Below 3 figures are showing the flow of packets in TCP files.
 In `sys/netinet/tcp_syncache.c` we can see that if SCF_ECN is enabled ECN_PERMIT gets enabled. Now, SCF_ECN is enabled when we receive ECE or CWR flags in TCP header.
 
 ***
-**Problem 4: How do we send ECN+ flags in the ACK packet from client when we receive SYN/ACK from server?**
+**Problem 4: What is tcp_syncache.c?**
+
+Till now, we were making changes in tcp_output.c in order to send the ECN-setup SYN packet and ECN-setup SYN-ACK packet. But actually the SYN and SYN|ACK packets are handled in tcp_syncache.c
+
+When many SYN packets are received by the server, it makes a hash entry of each SYN packet received and looks up for multiple SYNs from client. Then it makes SYN|ACK packets with proper TCP and IP headers from scratch of each hashed SYN packet. (Reference: netinet/tcp_syncache.c Line 1682, 1652) 
+
+So, in the making of SYN|ACK we enabled the flags as required.
+
+***
+**Problem 5: How do we add wait time of 1 RTT before sending the ACK packet?**
+
+We figured out that there are 3 types of RTTs measured and available to us, which are Smoothened RTT, Estimated RTT and Default RTT. If we have Smoothened RTT calculated (in case of re transmissions), we will use it, else we will use Estimated RTT.
+
+A function is already defined in FreeBSD to send ACK which is DELAY_ACK. It takes the time and tcp object as its parameter.
