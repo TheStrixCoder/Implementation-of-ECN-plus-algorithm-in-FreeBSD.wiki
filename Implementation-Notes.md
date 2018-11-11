@@ -57,7 +57,7 @@ So, in the making of SYN|ACK we enabled the flags as required.
 
 We figured out that there are 3 types of RTTs measured and available to us, which are Smoothened RTT, Estimated RTT and Default RTT. If we have Smoothened RTT calculated (in case of re transmissions), we will use it, else we will use Estimated RTT.
 
-A function is already defined in FreeBSD to send ACK which is DELAY_ACK. It takes the time and tcp object as its parameter.
+Till now we were using DELAY_ACK function to delay the packet but we figured out that tcp_timer_activate is a more generic function. The argument this function takes is struct tcpcb (tp), Delay Time (TT_DELAYACK), Waiting time (rtt).
 
 
 ***
