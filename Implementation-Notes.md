@@ -59,8 +59,15 @@ We figured out that there are 3 types of RTTs measured and available to us, whic
 
 A function is already defined in FreeBSD to send ACK which is DELAY_ACK. It takes the time and tcp object as its parameter.
 
+
 ***
-**Problem 6: How to add option for enabling ECN+/Wait in sysctl?**
+**Problem 6: How to reduce the window to 1 segment?**
+
+We got to know that the initial congestion window was set to 10 segment and according to the RFC we have to reduce it to 1 Segment. So we changed the ssthresh to 1 segment there by limiting the window.
+
+
+***
+**Problem 7: How to add option for enabling ECN+/Wait in sysctl?**
 
 The variables configurable via sysctl for TCP are defined in _tcp_var.h_. So we added **tcp_do_ecn_wait** as new variable to enable ECN+/Wait. It will have two values 0 or 1 which refer to off and on respectively.
 
