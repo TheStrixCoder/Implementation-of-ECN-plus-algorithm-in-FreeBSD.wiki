@@ -37,3 +37,8 @@
 # Week 8: 9th November - 11th November
 * Implementation of ECN+/Wait done successfully with correct build.
 * Testing with tshark for ECN flags.
+
+# Future Work
+https://tools.ietf.org/html/draft-ietf-tcpm-generalized-ecn-03
+
+Mailing lists suggested implementing the above draft which makes the current RFC obsolete.
