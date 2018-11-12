@@ -6,6 +6,6 @@ In order to reproduce the work done, follow the steps given below:
 3. `sudo reboot`
 * Change the flag value in sysctl.
 
-      `sudo sysctl net.inet.tcp.ecn.enable=3`
+  sudo sysctl net.inet.tcp.ecn.enable=3
 
 * Now ECN+/Wait is enabled.
