@@ -3,10 +3,10 @@
 <br />
  TCP SYN and TCP SYN+ACK are used for establishing ECN and hence don't have ECN capability. Clearly TCP SYN and TCP SYN+ACK Packets get dropped during congestion. For small transfers this adds to a lot of waiting.
 <br />
-## ECN +
+## ECN+
 So ECN+ algorithm suggests that we should use ECN in TCP control messages too. But we should note that if we use ECN for TCP SYN , TCP SYN Attacks becomes dangerous and gives a lot of scope for malicious attackers. If TCP syn is given ECN the packets get prolonged before getting dropped and spreading the attack. So we can use ECN for SYN+ACK as if a server is initiating a SYN+ACK attack the host will drop the packet as it didn't send a SYN. 
 
-## ECN + /Wait
+## ECN+/Wait
  While using ECN+ algorithm if we receive a SYN-ACK reply with CE bit set in IP header we infer that congestion has experienced. When such a packet is received we wait for 1 RTT hoping that the congestion in the network will get reduced. We then reduce the ssthresh or the congestion_window to 1 and reply with an ACK and the 3-way handshake is completed.
 
 ## ECN set-up in ECN
