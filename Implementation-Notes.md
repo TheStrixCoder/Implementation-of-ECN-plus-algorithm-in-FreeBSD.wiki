@@ -53,7 +53,7 @@ When many SYN packets are received by the server, it makes a hash entry of each 
 So, in the making of SYN|ACK we enabled the flags as required.
 
 ***
-**Problem 8: What is the meaning of #ifdef preprocessor directives and including then KERNEL CONFIGURATION?
+**Problem 8: What is the meaning of #ifdef preprocessor directives and including then KERNEL CONFIGURATION?**
 
 We were making a mistake of writing a few lines of code outside INET compilation flags, which was resulting in our code not being compiled. So, we figured out that these compilation flags are added to configuration file while building the kernel to inform the compiler to compile it. Here INET was already added to configuration so we added the lines of code inside the if block.
 
