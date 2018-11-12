@@ -69,7 +69,7 @@ Till now we were using DELAY_ACK function to delay the packet but we figured out
 ***
 **Problem 7: How to reduce the window to 1 segment?**
 
-We got to know that the initial congestion window was set to 10 segment and according to the RFC we have to reduce it to 1 Segment. So we changed the ssthresh to 1 segment there by limiting the window. snd_cwnd was the variable defined in the structure  _tcpb_ which was set to 1. 
+We got to know that the initial congestion window was set to 10 segment and according to the RFC we have to reduce it to 1 Segment. So we changed the tcp_snd_cwnd to 1 segment there by limiting the window. snd_cwnd was the variable defined in the structure  _tcpb_ which was set to 1. 
 
 ***
 **Problem 8: How to add option for enabling ECN+/Wait in sysctl?**
