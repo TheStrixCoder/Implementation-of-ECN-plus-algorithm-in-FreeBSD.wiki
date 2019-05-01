@@ -29,3 +29,9 @@ Send Packets between hosts as follows:
 Check the packets which are ECN-Caopable using the command:
 `sudo tshark -r capture-output9.pcap -Y ip.dsfield.ecn==2`
 * ip.dsfield.ecn==2 because the bits in the IP header is 10 for ECT(0) which is equivalent to 2.
+## Default ECN behaviour
+As we can See in the image below, due to default ECN behaviour, marking of packets like SYN,SYN-ACK packets are not done and only the data packets are marked
+![Default behavious](https://i.ibb.co/mcHVb3T/default.png)
+## ECN+ behaviour
+SYN-ACK Packet is marked as per ECN+(The highlighted Packet)
+![ECN+ Behaviour](https://i.ibb.co/LkSMGNk/ecn-behaviour.png)
