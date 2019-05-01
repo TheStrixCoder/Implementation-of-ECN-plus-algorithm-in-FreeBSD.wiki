@@ -16,6 +16,11 @@ Start tshark packet capturing before starting to send data between hosts as foll
 
 `sudo tshark -i em0 -w capture-output8.pcap`
 
+## Send Packets
+Send Packets between hosts as follows:
+
+`scp file.txt bidyadhar@10.10.10.3:/home/bidyadhar/file.txt`
+
 ## Check Packets for ECT0 Mark
 Check the packets which are ECN-Caopable using the command:
 `sudo tshark -r capture-output9.pcap -Y ip.dsfield.ecn==2`
