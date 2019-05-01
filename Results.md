@@ -5,9 +5,9 @@ A virtual network is setup using Virtual Box as follows:<br>
 1. A DHCP server for providing IP Addresses to hosts(Server Network Address:10.10.10.1)<br>
 2. 2 Hosts running Freebsd with IP Addresses:10.10.10.2 ,10.10.10.3<br>
 
-![IP Address of Host 1](https://ibb.co/0GfRmx2)
+![IP Address of Host 1](https://i.ibb.co/b3wDPBc/host-ip.png)
 
-![IP Address of Host 2](https://ibb.co/TvcZCWv)
+![IP Address of Host 2](https://i.ibb.co/fpq4DWC/host-ip2.png)
 
 
 ## Enable ECN+ in both hosts
