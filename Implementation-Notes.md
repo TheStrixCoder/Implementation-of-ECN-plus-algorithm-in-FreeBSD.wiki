@@ -53,27 +53,14 @@ When many SYN packets are received by the server, it makes a hash entry of each 
 So, in the making of SYN|ACK we enabled the flags as required.
 
 ***
-**Problem 8: What is the meaning of #ifdef preprocessor directives and including then KERNEL CONFIGURATION?**
+**Problem 5: What is the meaning of #ifdef preprocessor directives and including then KERNEL CONFIGURATION?**
 
 We were making a mistake of writing a few lines of code outside INET compilation flags, which was resulting in our code not being compiled. So, we figured out that these compilation flags are added to configuration file while building the kernel to inform the compiler to compile it. Here INET was already added to configuration so we added the lines of code inside the if block.
 
 ***
 
-**Problem 6: How do we add wait time of 1 RTT before sending the ACK packet?**
-
-We figured out that there are 3 types of RTTs measured and available to us, which are Smoothened RTT, Estimated RTT and Default RTT. If we have Smoothened RTT calculated (in case of re transmissions), we will use it, else we will use Estimated RTT.
-
-Till now we were using DELAY_ACK function to delay the packet but we figured out that tcp_timer_activate is a more generic function. The argument this function takes is struct tcpcb (tp), Delay Time (TT_DELAYACK), Waiting time (rtt).
-
-
-***
-**Problem 7: How to reduce the window to 1 segment?**
+**Problem 6: How to reduce the window to 1 segment?**
 
 We got to know that the initial congestion window was set to 10 segment and according to the RFC we have to reduce it to 1 Segment. So we changed the tcp_snd_cwnd to 1 segment there by limiting the window. snd_cwnd was the variable defined in the structure  _tcpb_ which was set to 1. 
 
 ***
-**Problem 8: How to add option for enabling ECN+/Wait in sysctl?**
-
-The variables configurable via sysctl for TCP are defined in _tcp_var.h_. So we added **tcp_do_ecn_wait** as new variable to enable ECN+/Wait. It will have two values 0 or 1 which refer to off and on respectively.
-
-Now when sending SYN|ACK packet for tcp_syncache.c, we will be checking if ECN as well as ECN+/Wait is enabled.
