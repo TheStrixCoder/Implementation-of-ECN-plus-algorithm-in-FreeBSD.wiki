@@ -19,17 +19,17 @@ Packets with the ECN-CE flags in the IP header
 
 ## Enable ECN in FreeBSD
 Similar to Linux, FreeBSD follows 3-way knob for ECN connections as follows:
-0 - Totally disabled
-1 - Enabled for both incoming and outgoing
-2 - Enabled for incoming if requested, and outgoing connections but do not request ECN.
+0 - Totally disabled<br>
+1 - Enabled for both incoming and outgoing<br>
+2 - Enabled for incoming if requested, and outgoing connections but do not request ECN.<br>
 
 ## Enable ECN+ in FreeBSD
 
 We Modified the default ECN variable tp add support for ECN+,hence the modified connection variables are as follows:
-0 - Totally disabled
-1 - Enabled for both incoming and outgoing
-2 - Enabled for incoming if requested, and outgoing connections but do not request ECN.
-3 - Enable ECN+
+0 - Totally disabled<br>
+1 - Enabled for both incoming and outgoing<br>
+2 - Enabled for incoming if requested, and outgoing connections but do not request ECN.<br>
+3 - Enable ECN+<br>
 
 `sudo sysctl net.inet.tcp.ecn.enable=3`
 
