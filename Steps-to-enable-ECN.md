@@ -8,4 +8,4 @@ In order to reproduce the work done, follow the steps given below:
 
   sudo sysctl net.inet.tcp.ecn.enable=3
 
-* Now ECN+/Wait is enabled.
+* Now ECN+ is enabled.
