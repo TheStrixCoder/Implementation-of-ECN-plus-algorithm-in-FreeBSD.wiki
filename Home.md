@@ -1,6 +1,6 @@
-# Implementation-of-ECN-Wait-algorithm-in-FreeBSD wiki
+# Implementation-of-ECN-PLUS-algorithm-in-FreeBSD wiki
 
 ## Team Members
-1. Pavan Vachhani (16CO151)
-2. Bidyadhar Mohanty (16CO212)
-3. Soham Patil (16CO249)
+1. Bidyadhar Mohanty (16CO212)
+2. Soham Patil (16CO249)\
+3. Darshan V
