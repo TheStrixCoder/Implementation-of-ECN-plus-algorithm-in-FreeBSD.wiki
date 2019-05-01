@@ -1,11 +1,13 @@
 # Installing _tshark_ in FreeBSD and Usage
 `sudo pkg install tshark`
 
+This installs tshark, a packet monitoring tool for FreeBSD
+
 ## Filters for capturing required packets
 
 Packets with the ECN-Echo bit set in the TCP header
 
-`tshark -Y tcp.flags.ecn==1 -r tcp-ecn-sample.pcap`
+`tshark -Y tcp.flags.ecn==1 -r packet_name.pcap`
 
 Packets with the ECN-CWR bit set in the TCP header
 
@@ -21,7 +23,15 @@ Similar to Linux, FreeBSD follows 3-way knob for ECN connections as follows:
 1 - Enabled for both incoming and outgoing
 2 - Enabled for incoming if requested, and outgoing connections but do not request ECN.
 
-`sudo sysctl net.inet.tcp.ecn.enable=1`
+## Enable ECN+ in FreeBSD
+
+We Modified the default ECN variable tp add support for ECN+,hence the modified connection variables are as follows:
+0 - Totally disabled
+1 - Enabled for both incoming and outgoing
+2 - Enabled for incoming if requested, and outgoing connections but do not request ECN.
+3 - Enable ECN+
+
+`sudo sysctl net.inet.tcp.ecn.enable=3`
 
 Check other flags related to ECN
 
@@ -41,10 +51,10 @@ Follow the below steps to build the custom kernel:
 * Make the changes as required in the sys folder in the root directory.
 * Run the command to build the kernel:
 
-1. `make buildkernel KERNELCONF=GENERIC`<br>
-2. `make installkernel KERNELCONF=GENERIC`
+1. `make buildkernel KERNELCONF=MYKERNELCONFIG`<br>
+2. `make installkernel KERNELCONF=MYKERNELCONFIG`
 
-* Here we didn't have to include new KERNEL CONFIGURATION OPTIONS so we could use GENERIC configuration directly.
+* Here we have to include new KERNEL CONFIG OPTIONS so that we could use our CUSTOM Kernel Configurations.
 
 * After successful install, run command `sudo reboot` and you will be running your own custom kernel.
 
