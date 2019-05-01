@@ -18,14 +18,14 @@ Packets with the ECN-CE flags in the IP header
 `ip.dsfield.ecn == 0x03`
 
 ## Enable ECN in FreeBSD
-Similar to Linux, FreeBSD follows 3-way knob for ECN connections as follows:
+Similar to Linux, FreeBSD follows 3-way knob for ECN connections as follows:<br>
 0 - Totally disabled<br>
 1 - Enabled for both incoming and outgoing<br>
 2 - Enabled for incoming if requested, and outgoing connections but do not request ECN.<br>
 
 ## Enable ECN+ in FreeBSD
 
-We Modified the default ECN variable tp add support for ECN+,hence the modified connection variables are as follows:
+We Modified the default ECN variable tp add support for ECN+,hence the modified connection variables are as follows:<br>
 0 - Totally disabled<br>
 1 - Enabled for both incoming and outgoing<br>
 2 - Enabled for incoming if requested, and outgoing connections but do not request ECN.<br>
